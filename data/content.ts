@@ -16,7 +16,7 @@ export const personal = {
   photo: "/profile.jpg",
   resumeUrl: "#",
   social: {
-    github: "https://github.com/jahnavi03",
+    github: "https://github.com/jahnavig03",
     linkedin: "https://www.linkedin.com/",
     medium: "https://medium.com/",
     scholar: "https://scholar.google.com/",
