@@ -116,7 +116,7 @@ export const extracurricular = [
     organization: "VIT Riviera '24",
     period: "2024",
     description:
-      "Managed a team for Riviera '24, VIT's flagship cultural fest — coordinating people, logistics, and schedules to keep events running smoothly under pressure.",
+      "Served on the Guest Care team for one of India's largest international collegiate cultural festivals — coordinating participant registrations, accommodation logistics, and check-ins, and resolving on-ground queries so students from multiple institutions had a seamless experience.",
     icon: "flag",
     certificate: "/certificates/team-manager.jpg",
     label: "photo",
@@ -126,7 +126,7 @@ export const extracurricular = [
     organization: "IEEE Computer Society (IEEE-CS), VIT",
     period: "2023",
     description:
-      "Served a full year as Strategic Head of the IEEE Computer Society (IEEE-CS) student chapter, planning initiatives and driving technical events that grew the community on campus.",
+      "Led a 500+ member chapter — building strategic roadmaps, strengthening industry partnerships, and driving the sponsorship strategy behind ARCS'23, our flagship event with 900+ attendees. Organized 25+ technical workshops, 3 hackathons, and 2 community projects with industry professionals.",
     icon: "users",
     certificate: "/certificates/ieee-cs.png",
   },
@@ -135,7 +135,7 @@ export const extracurricular = [
     organization: "Microsoft",
     period: "2023",
     description:
-      "Selected as a Microsoft Learn Student Ambassador — running sessions and helping fellow students build skills across Microsoft and cloud technologies.",
+      "Championed cloud and developer technologies — hosted an Azure Cloud Skills Challenge and ran sessions on GitHub, VS Code, and Azure DevOps for students across colleges. Led a team of five at the Microsoft Imagine Cup, building an AI-powered dietary and health recommendation app on Azure.",
     icon: "sparkles",
     certificate: "/certificates/mlsa.png",
   },
@@ -144,7 +144,7 @@ export const extracurricular = [
     organization: "Ayuda NGO",
     period: "2021 – 2023",
     description:
-      "Core committee member with Ayuda NGO over two years, contributing to community outreach and social-impact initiatives on the ground.",
+      "Planned and ran educational outreach for underprivileged children from Rainbow Schools — interactive learning sessions, creative activities, and mentorship. Also organized student awareness campaigns on sustainability, mental health, cyber safety, gender equality, and road safety.",
     icon: "heart",
     certificate: "/certificates/ayuda.png",
   },
