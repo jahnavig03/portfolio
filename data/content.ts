@@ -1,5 +1,4 @@
 // Central content file — edit this to update the site.
-// All descriptions are placeholder text for the initial draft.
 
 export const personal = {
   name: "Jahnavi Gundakaram",
@@ -8,11 +7,11 @@ export const personal = {
     "Building intelligent systems at the intersection of GenAI, data engineering, and applied research.",
   // Landing-page hook lines
   headline: "I have a thing for data ;)",
-  hook: "I have a story to tell —",
+  hook: "The thought that drives my work —",
   quote: "The future belongs to those who believe in the beauty of their dreams.",
   bio: "AI Engineer at Yellow.ai, building enterprise conversational AI. I turn messy, real-world data into models and products that actually ship — spanning GenAI, data engineering, and applied research.",
   location: "Bengaluru, India",
-  email: "hello@example.com",
+  email: "jahnavigundakaram1407@gmail.com",
   photo: "/profile.jpg",
   resumeUrl: "#",
   social: {
@@ -48,11 +47,11 @@ export const experience = [
     period: "Jan 2026 – Present",
     location: "Bengaluru, India",
     summary:
-      "Placeholder — one or two lines describing your role building enterprise conversational AI systems.",
+      "Building enterprise conversational AI on Yellow.ai's platform — designing, evaluating, and hardening LLM-powered agents that serve real business users at scale.",
     highlights: [
-      "Placeholder highlight — a key project or system you built and its impact.",
-      "Placeholder highlight — a metric-backed achievement (latency, accuracy, adoption).",
-      "Placeholder highlight — collaboration, ownership, or leadership within the team.",
+      "Develop LLM-driven agent workflows — prompt design, tool calling, and retrieval — for enterprise conversational assistants.",
+      "Co-authored PRISM, a framework that stress-tests and monitors prompts to catch agent drift before it reaches production.",
+      "Focus on evaluation and reliability, turning fuzzy \"it usually works\" behaviour into measurable, dependable outcomes.",
     ],
     skills: ["LLMs", "Conversational AI", "Python", "Prompt Engineering"],
   },
@@ -62,10 +61,10 @@ export const experience = [
     period: "Oct 2025 – Nov 2025",
     location: "Remote",
     summary:
-      "Placeholder — describe the research area, the lab or professor you worked with, and your contribution.",
+      "Short-term research internship contributing to an applied machine-learning project under faculty mentorship.",
     highlights: [
-      "Placeholder highlight — the problem you investigated and your approach.",
-      "Placeholder highlight — experiments, datasets, or models you worked with.",
+      "Investigated a focused research problem, running experiments and analysing results to support the team's findings.",
+      "Worked hands-on with datasets and ML models, iterating on approaches and documenting outcomes.",
     ],
     skills: ["Research", "Machine Learning", "Python"],
   },
@@ -75,10 +74,10 @@ export const experience = [
     period: "Jul 2024 – Jun 2025",
     location: "Bengaluru, India",
     summary:
-      "Placeholder — describe the data pipelines, platforms, or analytics work you contributed to.",
+      "Year-long data-engineering internship supporting data pipelines and analytics at a global medical-technology company.",
     highlights: [
-      "Placeholder highlight — a pipeline or ETL workflow you designed or optimized.",
-      "Placeholder highlight — tooling, scale, or reliability improvements you delivered.",
+      "Built and maintained ETL workflows that moved and transformed data reliably across systems.",
+      "Used SQL, streaming, and cloud tooling to improve the quality and availability of data for downstream analytics.",
     ],
     skills: ["SQL", "ETL", "Data Pipelines", "Cloud"],
   },
@@ -88,10 +87,10 @@ export const experience = [
     period: "Jun 2024 – Jul 2024",
     location: "",
     summary:
-      "Placeholder — describe the GenAI products or prototypes you built and the problems they solved.",
+      "Early-stage startup internship building generative-AI prototypes and data-science features.",
     highlights: [
-      "Placeholder highlight — a GenAI feature or model you shipped.",
-      "Placeholder highlight — evaluation, fine-tuning, or RAG work you performed.",
+      "Prototyped GenAI features with LLMs and NLP, taking ideas from concept to working demo.",
+      "Explored retrieval-augmented and fine-tuning approaches to fit models to real product use cases.",
     ],
     skills: ["GenAI", "NLP", "RAG", "Python"],
   },
@@ -101,10 +100,10 @@ export const experience = [
     period: "Jan 2024 – Jun 2024",
     location: "Vellore, India",
     summary:
-      "Placeholder — describe the faculty research you supported and your responsibilities.",
+      "Supported faculty-led research in machine learning and applied AI as part of my integrated M.Tech.",
     highlights: [
-      "Placeholder highlight — data collection, modeling, or paper contributions.",
-      "Placeholder highlight — tools and methods you used day to day.",
+      "Contributed to data collection, modelling, and analysis that fed into peer-reviewed publications.",
+      "Applied ML and data-analysis methods day to day, from running experiments to writing up results.",
     ],
     skills: ["Research", "Data Analysis", "Machine Learning"],
   },
@@ -117,16 +116,17 @@ export const extracurricular = [
     organization: "VIT Riviera '24",
     period: "2024",
     description:
-      "Placeholder — scale of the fest, team coordinated, logistics owned, and what you learned managing it.",
+      "Managed a team for Riviera '24, VIT's flagship cultural fest — coordinating people, logistics, and schedules to keep events running smoothly under pressure.",
     icon: "flag",
-    certificate: "#",
+    certificate: "/certificates/team-manager.jpg",
+    label: "photo",
   },
   {
     role: "Strategic Head",
     organization: "IEEE Computer Society (IEEE-CS), VIT",
     period: "2023",
     description:
-      "Placeholder — events organized, team size led, initiatives launched, and outcomes achieved.",
+      "Served a full year as Strategic Head of the IEEE Computer Society (IEEE-CS) student chapter, planning initiatives and driving technical events that grew the community on campus.",
     icon: "users",
     certificate: "/certificates/ieee-cs.png",
   },
@@ -135,7 +135,7 @@ export const extracurricular = [
     organization: "Microsoft",
     period: "2023",
     description:
-      "Placeholder — workshops delivered, communities mentored, technologies evangelized, and learners reached.",
+      "Selected as a Microsoft Learn Student Ambassador — running sessions and helping fellow students build skills across Microsoft and cloud technologies.",
     icon: "sparkles",
     certificate: "/certificates/mlsa.png",
   },
@@ -144,7 +144,7 @@ export const extracurricular = [
     organization: "Ayuda NGO",
     period: "2021 – 2023",
     description:
-      "Placeholder — community programs supported, causes championed, and impact created on the ground.",
+      "Core committee member with Ayuda NGO over two years, contributing to community outreach and social-impact initiatives on the ground.",
     icon: "heart",
     certificate: "/certificates/ayuda.png",
   },
@@ -156,12 +156,13 @@ export const publications = [
     slug: "prism_prompt_reliability",
     title:
       "PRISM: Prompt Reliability via Iterative Simulation and Monitoring for Enterprise Conversational AI",
-    venue: "arXiv",
+    venue: "Yellow.ai · arXiv",
     year: "2026",
     type: "Preprint",
     description:
-      "Placeholder abstract — one or two lines on prompt reliability, the simulation framework, and evaluation.",
+      "A framework that hardens LLM prompts for enterprise chat assistants by simulating diverse user interactions and continuously monitoring for failures. It surfaces unreliable prompt behavior before it reaches production, improving consistency and trust in conversational AI.",
     link: "https://arxiv.org/abs/2605.15665",
+    blog: "https://view.yellow.ai/blog/prism-prompt-reliability-ai-agent-drift/",
   },
   {
     slug: "markerless_ar_cpr",
@@ -171,7 +172,7 @@ export const publications = [
     year: "2025",
     type: "Conference",
     description:
-      "Placeholder abstract — one or two lines on markerless AR, the training methodology, and findings.",
+      "Explores how markerless augmented reality can modernize CPR training by overlaying real-time guidance without physical markers or manikins. Outlines a roadmap for blending immersive AR with medical education to make life-saving skills more accessible and engaging.",
     link: "https://ieeexplore.ieee.org/document/11436597",
     certificate: "/certificates/iconscept.png",
   },
@@ -183,7 +184,7 @@ export const publications = [
     year: "2024",
     type: "Journal",
     description:
-      "Placeholder abstract — one or two lines summarizing the platform, the AI techniques used, and its impact.",
+      "An AI-powered, multilingual platform that helps rural women entrepreneurs promote their products and access legal advocacy in their native languages. Combines natural language processing with accessible design to bridge digital and linguistic barriers for underserved communities.",
     link: "https://www.researchgate.net/publication/394162436_A_Multilingual_Platform_Facilitating_Product_Promotion_and_Legal_Advocacy_for_Rural_Women_Entrepreneurs_Using_AI",
   },
   {
@@ -193,7 +194,7 @@ export const publications = [
     year: "2024",
     type: "Journal",
     description:
-      "Placeholder abstract — one or two lines summarizing the problem, method, and key results of the paper.",
+      "A pipeline that continuously extracts live market data and forecasts cryptocurrency price movements using machine learning. Focuses on low-latency, real-time prediction to support timely, data-driven trading decisions.",
     link: "https://ieeexplore.ieee.org/document/10781336",
   },
 ]
