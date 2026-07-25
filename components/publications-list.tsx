@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRightIcon, BadgeCheckIcon } from "lucide-react"
+import { ArrowUpRightIcon, BadgeCheckIcon, NewspaperIcon } from "lucide-react"
 import { ImageLightbox } from "@/components/image-lightbox"
 
 interface Publication {
@@ -12,6 +12,7 @@ interface Publication {
   type: string
   description: string
   link: string
+  blog?: string
   certificate?: string
 }
 
@@ -76,6 +77,17 @@ export function PublicationsList({ publications }: { publications: Publication[]
                     Read paper
                     <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                   </a>
+                  {pub.blog && (
+                    <a
+                      href={pub.blog}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      <NewspaperIcon className="h-4 w-4" />
+                      Read blog
+                    </a>
+                  )}
                   {pub.certificate && pub.certificate !== "#" && (
                     <button
                       onClick={() =>

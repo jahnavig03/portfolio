@@ -9,20 +9,31 @@ interface FlipCardProps {
   front: ReactNode
   title: string
   issuer: string
-  /** Path to a certificate IMAGE in public/ (e.g. "/certificates/mlsa.png"). "#" = not provided yet. */
+  /** Path to an IMAGE in public/ (e.g. "/certificates/mlsa.png"). "#" = not provided yet. */
   certificateUrl?: string
+  /** What the back shows — "certificate" (default) or e.g. "photo". */
+  label?: string
   className?: string
 }
 
 /**
  * 3D flip card: the front shows the role/achievement; clicking flips it to
- * reveal the certificate image itself (no external link).
+ * reveal the image itself (certificate or photo, no external link).
  */
-export function FlipCard({ front, title, issuer, certificateUrl, className }: FlipCardProps) {
+export function FlipCard({
+  front,
+  title,
+  issuer,
+  certificateUrl,
+  label = "certificate",
+  className,
+}: FlipCardProps) {
   const [flipped, setFlipped] = useState(false)
   const [zoomed, setZoomed] = useState(false)
   const [broken, setBroken] = useState(false)
-  const hasCertificate = Boolean(certificateUrl && certificateUrl !== "#") && !broken
+  const hasImage = Boolean(certificateUrl && certificateUrl !== "#") && !broken
+  const alt = `${title} — ${issuer}`
+  const capLabel = label.charAt(0).toUpperCase() + label.slice(1)
 
   const toggle = () => setFlipped((f) => !f)
   const onKeyDown = (event: KeyboardEvent) => {
@@ -42,7 +53,7 @@ export function FlipCard({ front, title, issuer, certificateUrl, className }: Fl
         role="button"
         tabIndex={0}
         aria-pressed={flipped}
-        aria-label={flipped ? `Hide certificate for ${title}` : `Show certificate for ${title}`}
+        aria-label={flipped ? `Hide ${label} for ${title}` : `Show ${label} for ${title}`}
         onClick={toggle}
         onKeyDown={onKeyDown}
         className={cn(
@@ -55,13 +66,13 @@ export function FlipCard({ front, title, issuer, certificateUrl, className }: Fl
           {front}
           <div className="mt-auto flex items-center gap-1.5 border-t border-border pt-4 font-mono text-[11px] text-muted-foreground">
             <BadgeCheckIcon className="h-3.5 w-3.5 text-accent" />
-            {hasCertificate ? "click to view certificate" : "certificate coming soon"}
+            {hasImage ? `click to view ${label}` : `${label} coming soon`}
           </div>
         </div>
 
-        {/* ---- Back face: the certificate image itself ---- */}
+        {/* ---- Back face: the image itself ---- */}
         <div className="h-full overflow-hidden rounded border-2 border-accent bg-card [backface-visibility:hidden] [grid-area:1/1] [transform:rotateY(180deg)]">
-          {hasCertificate ? (
+          {hasImage ? (
             <div className="relative flex h-full flex-col">
               <div className="flex items-center justify-between border-b border-border px-3 py-1.5 font-mono text-[10px] text-muted-foreground">
                 <span className="flex items-center gap-1.5 truncate">
@@ -74,13 +85,13 @@ export function FlipCard({ front, title, issuer, certificateUrl, className }: Fl
               </div>
               <button
                 onClick={openZoom}
-                aria-label={`Enlarge ${title} certificate`}
+                aria-label={`Enlarge ${label} for ${title}`}
                 className="group/cert relative min-h-0 w-full flex-1 overflow-hidden bg-secondary/40"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={certificateUrl}
-                  alt={`${title} certificate issued by ${issuer}`}
+                  alt={alt}
                   onError={() => setBroken(true)}
                   className="h-full w-full object-contain transition-transform duration-300 group-hover/cert:scale-[1.03]"
                 />
@@ -95,12 +106,12 @@ export function FlipCard({ front, title, issuer, certificateUrl, className }: Fl
                 <ImageIcon className="h-6 w-6" />
               </span>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                certificate
+                {label}
               </p>
               <h4 className="font-semibold leading-snug">{title}</h4>
-              <p className="font-mono text-xs text-muted-foreground">issued by {issuer}</p>
+              <p className="font-mono text-xs text-muted-foreground">{issuer}</p>
               <p className="mt-2 max-w-[220px] text-xs leading-relaxed text-muted-foreground">
-                Certificate image coming soon — it will appear right here.
+                {capLabel} coming soon — it will appear right here.
               </p>
               <p className="mt-1 flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
                 <RotateCcwIcon className="h-3 w-3" /> click to flip back
@@ -110,12 +121,8 @@ export function FlipCard({ front, title, issuer, certificateUrl, className }: Fl
         </div>
       </div>
 
-      {zoomed && hasCertificate && certificateUrl && (
-        <ImageLightbox
-          src={certificateUrl}
-          alt={`${title} certificate issued by ${issuer}`}
-          onClose={() => setZoomed(false)}
-        />
+      {zoomed && hasImage && certificateUrl && (
+        <ImageLightbox src={certificateUrl} alt={alt} onClose={() => setZoomed(false)} />
       )}
     </div>
   )

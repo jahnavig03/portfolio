@@ -18,6 +18,7 @@ import {
 import { SideNav } from "@/components/side-nav"
 import { GsapAnimations } from "@/components/gsap-animations"
 import { Starfield } from "@/components/starfield"
+import { AnimatedGrid } from "@/components/animated-grid"
 import { FlipCard } from "@/components/flip-card"
 import { TerminalHero } from "@/components/terminal-hero"
 import { ExperienceTabs } from "@/components/experience-tabs"
@@ -84,8 +85,8 @@ export default function Home() {
           id="home"
           className="relative flex min-h-screen items-center overflow-hidden bg-background py-20"
         >
-          {/* Faded blueprint grid layer */}
-          <div className="bg-blueprint bg-blueprint-fade pointer-events-none absolute inset-0" />
+          {/* Dynamic blueprint grid layer */}
+          <AnimatedGrid />
 
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
             <div data-stagger>
@@ -173,12 +174,18 @@ export default function Home() {
               <div>
                 <div data-animate="fade-up" className="space-y-4 leading-relaxed text-muted-foreground">
                   <p>
-                    Placeholder paragraph one — expand on your journey into AI and data science:
-                    where it started, the problems that pulled you in, and what you build today.
+                    I&apos;m an AI engineer and researcher who found my footing at the messy
+                    intersection of data and language. Across an integrated M.Tech at VIT, research
+                    internships, and industry roles, I&apos;ve moved from cleaning and modelling raw
+                    data to building GenAI systems that reason, converse, and hold up in front of
+                    real users.
                   </p>
                   <p>
-                    Placeholder paragraph two — your approach to engineering: research-backed,
-                    metric-driven, and focused on shipping ML systems that hold up in production.
+                    Today I build enterprise conversational AI at Yellow.ai, where reliability
+                    matters as much as capability. My approach is research-backed and
+                    engineering-first: prototype fast, measure honestly, and ship models and
+                    pipelines that stay dependable in production — work that has also led to four
+                    peer-reviewed publications.
                   </p>
                 </div>
 
@@ -260,6 +267,7 @@ export default function Home() {
                     title={item.role}
                     issuer={item.organization}
                     certificateUrl={item.certificate}
+                    label={"label" in item ? (item as { label?: string }).label : undefined}
                     front={
                       <>
                         <div className="flex items-center justify-between">
@@ -347,21 +355,21 @@ export default function Home() {
           <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
             <div data-animate="fade-up">
               <p className="font-mono text-sm text-accent">
-                <span className="text-muted-foreground">$</span> ./connect.sh --with jahnavi
+                <span className="text-muted-foreground">$</span> ./connect.sh --with me
               </p>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
                 Get In Touch<span className="text-accent">_</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
-                Placeholder — a short, friendly invitation to reach out about roles, research
-                collaborations, or interesting AI problems. Inbox is always open.
+                I&apos;m always open to conversations — about AI and research roles, collaborations,
+                or an interesting problem worth solving. Drop me a line and I&apos;ll get back to you.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={`mailto:${personal.email}`}
                   className="inline-flex items-center gap-2 rounded bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
                 >
-                  <MailIcon className="h-4 w-4" /> {personal.email}
+                  <MailIcon className="h-4 w-4" /> email
                 </a>
                 <a
                   href={personal.social.linkedin}

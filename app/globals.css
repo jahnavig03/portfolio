@@ -3,52 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --background: 0 0% 100%;
+  --background: 210 40% 98%;
   --foreground: 222 47% 11%;
-  --card: 210 20% 98%;
+  --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
-  --primary: 217 91% 50%;
+  --primary: 217 91% 48%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 20% 94%;
+  --secondary: 210 34% 93%;
   --secondary-foreground: 222 47% 11%;
-  --muted: 210 20% 94%;
-  --muted-foreground: 215 16% 44%;
-  --accent: 160 84% 33%;
+  --muted: 210 34% 93%;
+  --muted-foreground: 215 20% 40%;
+  --accent: 160 84% 32%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --border: 214 25% 88%;
-  --input: 214 25% 88%;
-  --ring: 217 91% 50%;
+  --border: 214 30% 87%;
+  --input: 214 30% 87%;
+  --ring: 217 91% 48%;
   --radius: 0.5rem;
-  --terminal: 222 30% 97%;
-  --grid-line: 218 25% 84%;
+  --terminal: 210 45% 99%;
+  --grid-line: 214 28% 85%;
 }
 
 .dark {
-  --background: 222 45% 5%;
+  --background: 222 44% 9%;
   --foreground: 210 40% 96%;
-  --card: 222 40% 8%;
+  --card: 222 40% 12%;
   --card-foreground: 210 40% 96%;
-  --popover: 222 40% 8%;
+  --popover: 222 40% 12%;
   --popover-foreground: 210 40% 96%;
   --primary: 213 94% 68%;
-  --primary-foreground: 222 45% 5%;
-  --secondary: 218 30% 13%;
+  --primary-foreground: 222 47% 9%;
+  --secondary: 221 33% 16%;
   --secondary-foreground: 210 40% 96%;
-  --muted: 218 30% 13%;
-  --muted-foreground: 215 18% 62%;
+  --muted: 221 33% 16%;
+  --muted-foreground: 215 22% 66%;
   --accent: 158 64% 52%;
-  --accent-foreground: 222 45% 5%;
+  --accent-foreground: 222 47% 9%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --border: 218 30% 15%;
-  --input: 218 30% 15%;
+  --border: 220 28% 21%;
+  --input: 220 28% 21%;
   --ring: 213 94% 68%;
-  --terminal: 222 45% 7%;
-  --grid-line: 216 30% 17%;
+  --terminal: 222 42% 11%;
+  --grid-line: 220 30% 20%;
 }
 
 html {
@@ -62,6 +62,13 @@ html {
   body {
     @apply bg-background text-foreground antialiased;
   }
+}
+
+/* Subtle depth for cards in light mode only — dark mode stays flat */
+:root:not(.dark) .bg-card {
+  box-shadow:
+    0 1px 2px hsl(215 28% 42% / 0.05),
+    0 3px 8px -3px hsl(215 28% 42% / 0.07);
 }
 
 @layer utilities {
@@ -80,6 +87,14 @@ html {
   .bg-blueprint-fade {
     -webkit-mask-image: radial-gradient(125% 85% at 25% 0%, #000 0%, transparent 78%);
     mask-image: radial-gradient(125% 85% at 25% 0%, #000 0%, transparent 78%);
+  }
+
+  /* Brighter, primary-colored grid used for the animated glow layers */
+  .bg-blueprint-glow {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.55) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   /* Offset frame behind images/cards — flat, no shadow blur */
@@ -149,4 +164,54 @@ html {
   vertical-align: text-bottom;
   background: hsl(var(--accent));
   animation: blink 1s step-end infinite;
+}
+
+/* ===== Dynamic landing-page grid ===== */
+
+/* A spotlight of grid lines that slowly drifts across the hero */
+.grid-ambient-mask {
+  -webkit-mask: radial-gradient(240px circle, #000 0%, transparent 66%) 50% 50% / 100% 100% no-repeat;
+  mask: radial-gradient(240px circle, #000 0%, transparent 66%) 50% 50% / 100% 100% no-repeat;
+  animation: grid-mask-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes grid-mask-drift {
+  0% {
+    -webkit-mask-position: 14% 22%;
+    mask-position: 14% 22%;
+  }
+  50% {
+    -webkit-mask-position: 82% 48%;
+    mask-position: 82% 48%;
+  }
+  100% {
+    -webkit-mask-position: 30% 86%;
+    mask-position: 30% 86%;
+  }
+}
+
+/* Grid lines that light up under the cursor */
+.grid-cursor-mask {
+  -webkit-mask: radial-gradient(
+    220px circle at var(--mx, -300px) var(--my, -300px),
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    transparent 72%
+  );
+  mask: radial-gradient(
+    220px circle at var(--mx, -300px) var(--my, -300px),
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    transparent 72%
+  );
+  opacity: var(--active, 0);
+  transition: opacity 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-ambient-mask {
+    animation: none;
+    -webkit-mask-position: 45% 40%;
+    mask-position: 45% 40%;
+  }
 }
