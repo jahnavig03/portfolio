@@ -256,7 +256,7 @@ export default function Home() {
         {/* ============ 03 / COMMUNITY — certificate flip cards ============ */}
         <section id="community" className="scroll-mt-14 py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <SectionHeading index="03" title="Leadership & Community" slug="certificates --verify" />
+            <SectionHeading index="03" title="Leadership & Community" slug="beyond_academics" />
 
             <div data-stagger className="grid gap-6 sm:grid-cols-2">
               {extracurricular.map((item) => {

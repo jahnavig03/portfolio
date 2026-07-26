@@ -16,7 +16,7 @@ const lines: Line[] = [
   { kind: "cmd", text: "python -m interests" },
   {
     kind: "out",
-    text: "['GenAI', 'Machine Learning', 'NLP', 'Data Engineering']",
+    text: "['AI Systems and Automation']",
     className: "text-primary",
   },
   { kind: "cmd", text: "grep -c '@article' research.bib" },
