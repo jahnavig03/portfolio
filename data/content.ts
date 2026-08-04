@@ -47,13 +47,15 @@ export const experience = [
     period: "Jan 2026 – Present",
     location: "Bengaluru, India",
     summary:
-      "Building enterprise conversational AI on Yellow.ai's platform — designing, evaluating, and hardening LLM-powered agents that serve real business users at scale.",
+      "I build and run enterprise conversational AI at Yellow.ai, where I own the Royal Enfield EX chat agents — the platform's largest ARR account — from prompt architecture through production reliability.",
     highlights: [
-      "Develop LLM-driven agent workflows — prompt design, tool calling, and retrieval — for enterprise conversational assistants.",
-      "Co-authored PRISM, a framework that stress-tests and monitors prompts to catch agent drift before it reaches production.",
-      "Focus on evaluation and reliability, turning fuzzy \"it usually works\" behaviour into measurable, dependable outcomes.",
+      "Lead end-to-end delivery of Royal Enfield's chat agents, a relationship that has earned consistently strong client satisfaction on Yellow.ai's biggest account.",
+      "Redesigned the agents around structured prompt architectures with explicit state handling — cutting hallucinations and bringing response latency down by 86%.",
+      "Created PRISM, a closed-loop framework that auto-generates test suites and repairs failing prompts, so production drift gets caught before customers ever see it.",
+      "Introduced automated regression testing across the agent suite, which now catches breakages early and has meaningfully reduced downtime.",
+      "Built a real-time voicebot on ElevenLabs and Gemini APIs, enabling natural, live speech-to-speech conversation.",
     ],
-    skills: ["LLMs", "Conversational AI", "Python", "Prompt Engineering"],
+    skills: ["LLMs", "Prompt Engineering", "Conversational AI", "Python"],
   },
   {
     title: "Research Intern",
@@ -61,38 +63,40 @@ export const experience = [
     period: "Oct 2025 – Nov 2025",
     location: "Remote",
     summary:
-      "Short-term research internship contributing to an applied machine-learning project under faculty mentorship.",
+      "A research internship applying computer vision to environmental monitoring, working with faculty on sustainable waterway management.",
     highlights: [
-      "Investigated a focused research problem, running experiments and analysing results to support the team's findings.",
-      "Worked hands-on with datasets and ML models, iterating on approaches and documenting outcomes.",
+      "Developed a camera-based video pipeline that monitors river waters and detects floating debris, giving researchers a practical tool for keeping waterways clean.",
     ],
-    skills: ["Research", "Machine Learning", "Python"],
+    skills: ["Computer Vision", "Research", "Python"],
   },
   {
-    title: "Data Engineer Intern",
+    title: "Analytics Intern",
     company: "Stryker",
     period: "Jul 2024 – Jun 2025",
     location: "Bengaluru, India",
     summary:
-      "Year-long data-engineering internship supporting data pipelines and analytics at a global medical-technology company.",
+      "A year at a global medical-technology company, working across the stack of a healthcare analytics platform — from the dashboard UI down to the streaming pipelines that feed it.",
     highlights: [
-      "Built and maintained ETL workflows that moved and transformed data reliably across systems.",
-      "Used SQL, streaming, and cloud tooling to improve the quality and availability of data for downstream analytics.",
+      "Built reusable UI components and new frontend features for the healthcare dashboard, making it noticeably easier for enterprise users to work with.",
+      "Designed RESTful APIs over temporal data in Snowflake, cutting the time it took to retrieve and process analytics data.",
+      "Strengthened the platform's multi-tenancy with finer-grained role-based access control and permission management for enterprise tenants.",
+      "Turned raw product data into interactive Power BI reports that put the key metrics in front of stakeholders.",
+      "Stood up an ETL pipeline on Confluent to transform streaming data into analytics-ready form.",
     ],
-    skills: ["SQL", "ETL", "Data Pipelines", "Cloud"],
+    skills: ["React", "REST APIs", "Snowflake", "Power BI", "ETL"],
   },
   {
-    title: "Data Science (GenAI) Intern",
+    title: "GenAI Intern",
     company: "Violavizn Technologies (Startup)",
     period: "Jun 2024 – Jul 2024",
-    location: "",
+    location: "Chennai, India",
     summary:
-      "Early-stage startup internship building generative-AI prototypes and data-science features.",
+      "An early-stage startup internship turning generative-AI audio research into working product pipelines.",
     highlights: [
-      "Prototyped GenAI features with LLMs and NLP, taking ideas from concept to working demo.",
-      "Explored retrieval-augmented and fine-tuning approaches to fit models to real product use cases.",
+      "Shipped audio and speech processing for video content using Hugging Face models, making the pipeline 40% more efficient.",
+      "Automated the surrounding data pipelines with FastAPI, streamlining the workflow and lifting inference accuracy by 95%.",
     ],
-    skills: ["GenAI", "NLP", "RAG", "Python"],
+    skills: ["GenAI", "Hugging Face", "FastAPI", "NLP"],
   },
   {
     title: "Research Assistant",
@@ -100,12 +104,12 @@ export const experience = [
     period: "Jan 2024 – Jun 2024",
     location: "Vellore, India",
     summary:
-      "Supported faculty-led research in machine learning and applied AI as part of my integrated M.Tech.",
+      "Faculty-led research during my integrated M.Tech, sitting at the intersection of neuroscience and deep learning.",
     highlights: [
-      "Contributed to data collection, modelling, and analysis that fed into peer-reviewed publications.",
-      "Applied ML and data-analysis methods day to day, from running experiments to writing up results.",
+      "Worked hands-on with the MindWave FP1 EEG dataset, extracting the spatial and temporal features hidden in raw brain-signal readings.",
+      "Designed a hybrid LSTM-CNN architecture that predicts EEG signals linked to digit combinations with 98% accuracy.",
     ],
-    skills: ["Research", "Data Analysis", "Machine Learning"],
+    skills: ["Machine Learning", "Deep Learning", "EEG Analysis"],
   },
 ]
 
