@@ -83,7 +83,7 @@ export default function Home() {
         {/* ============ 00 / HERO ============ */}
         <section
           id="home"
-          className="relative flex min-h-screen items-center overflow-hidden bg-background py-20"
+          className="relative flex min-h-screen items-center overflow-hidden py-20"
         >
           {/* Dynamic blueprint grid layer */}
           <AnimatedGrid />
